@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Lazzat — dizayn tizimi
+   Iliq ko'mir + zarhal. Holat ranglari: yashil/sariq/qizil.
+   Mobil-first: katta tugmalar, aniq kontrast.
+   ───────────────────────────────────────────────────────────── */
+
+@theme {
+  --color-kumir-50: #f7f6f4;
+  --color-kumir-100: #eae7e2;
+  --color-kumir-200: #d5d0c7;
+  --color-kumir-300: #b3aca0;
+  --color-kumir-400: #8b8377;
+  --color-kumir-500: #6e6558;
+  --color-kumir-600: #574f45;
+  --color-kumir-700: #443e36;
+  --color-kumir-800: #2c2823;
+  --color-kumir-900: #1c1916;
+  --color-kumir-950: #121009;
+
+  --color-zar-50: #fdf8ed;
+  --color-zar-100: #f8ecce;
+  --color-zar-200: #f0d698;
+  --color-zar-300: #e7bb62;
+  --color-zar-400: #dfa03e;
+  --color-zar-500: #d4842a;
+  --color-zar-600: #b96520;
+  --color-zar-700: #99491d;
+  --color-zar-800: #7d3b1e;
+  --color-zar-900: #67311b;
+
+  /* Iliq krem — safia uslubidagi toza oq-krem fon */
+  --color-krem-50: #fefcf9;
+  --color-krem-100: #fdf9f3;
+  --color-krem-200: #f8f1e7;
+  --color-krem-300: #f2e6d6;
+  --color-krem-400: #e9d7c0;
+
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+
+  --radius-xl2: 1.25rem;
+}
+
+:root {
+  --bosh: #faf9f7;
+  --karta: #ffffff;
+  --matn: #1c1916;
+  --matn-soft: #6e6558;
+  --chiziq: #e8e4dd;
+  --soya: 0 1px 2px rgb(28 25 22 / 0.04), 0 8px 24px -12px rgb(28 25 22 / 0.12);
+  --soya-lg: 0 2px 4px rgb(28 25 22 / 0.04), 0 24px 48px -20px rgb(28 25 22 / 0.22);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bosh);
+  color: var(--matn);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Raqamlar tabulyar — jadval va summalar tekis tursin */
+.raqam {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* ── Nozik naqsh foni (milliy motiv, juda past kontrast) ── */
+.naqsh {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(28 25 22 / 0.045) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.naqsh-zar {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(223 160 62 / 0.16) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* ── Kartalar ── */
+.karta {
+  background: var(--karta);
+  border: 1px solid var(--chiziq);
+  border-radius: 1rem;
+  box-shadow: var(--soya);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d5d0c7;
+  border-radius: 999px;
+  border: 3px solid var(--bosh);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b3aca0;
+}
+
+/* ── Animatsiyalar ── */
+@keyframes kirib-kel {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-kirish {
+  animation: kirib-kel 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes puls-halqa {
+  0% {
+    box-shadow: 0 0 0 0 rgb(34 197 94 / 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgb(34 197 94 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(34 197 94 / 0);
+  }
+}
+.puls-yashil {
+  animation: puls-halqa 2s infinite;
+}
+
+@keyframes puls-qizil {
+  0% {
+    box-shadow: 0 0 0 0 rgb(239 68 68 / 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgb(239 68 68 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(239 68 68 / 0);
+  }
+}
+.puls-qizil {
+  animation: puls-qizil 1.8s infinite;
+}
+
+@keyframes aylan {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.aylanuvchi {
+  animation: aylan 0.9s linear infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+.yuklanmoqda {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-kumir-100);
+}
+.yuklanmoqda::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 0.65),
+    transparent
+  );
+  animation: shimmer 1.4s infinite;
+}
+
+/* ── Fokus holati (klaviatura bilan ishlash) ── */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-zar-500);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* ── Chop etish: chek ── */
+@media print {
+  body {
+    background: #fff;
+  }
+  .chop-etilmasin {
+    display: none !important;
+  }
+  .chek-varaq {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Mobil pastki panel uchun xavfsiz zona */
+.xavfsiz-past {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Swiper — karusel ko'rinishini saytga moslash
+   ───────────────────────────────────────────────────────────── */
+.swiper {
+  padding-bottom: 3rem;
+}
+
+.swiper-pagination-bullet {
+  width: 9px;
+  height: 9px;
+  background: var(--color-kumir-300);
+  opacity: 1;
+  transition: all 0.25s ease;
+}
+
+.swiper-pagination-bullet-active {
+  width: 26px;
+  border-radius: 999px;
+  background: var(--color-zar-500);
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-kumir-900);
+  box-shadow: var(--soya);
+  border: 1px solid var(--chiziq);
+  transition: all 0.2s ease;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  background: var(--color-kumir-900);
+  color: #fff;
+  border-color: var(--color-kumir-900);
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+/* Qorong'i fon ustidagi karusel */
+.swiper-qora .swiper-pagination-bullet {
+  background: rgb(255 255 255 / 0.35);
+}
+.swiper-qora .swiper-pagination-bullet-active {
+  background: var(--color-zar-400);
+}
+
+/* AOS: harakat kamaytirilgan bo'lsa animatsiya bo'lmasin */
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Taom "rasmi" — foto bo'lmasa iliq gradient plita
+   ───────────────────────────────────────────────────────────── */
+.plita {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.plita::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgb(255 255 255 / 0.28) 1px,
+    transparent 0
+  );
+  background-size: 18px 18px;
+  z-index: -1;
+}
+
+/* Yumshoq ko'tarilish (hover) */
+.kotarilish {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kotarilish:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--soya-lg);
+}
+
+/* Chiziqli ajratgich (safia uslubidagi nozik chiziq) */
+.ajratgich {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-kumir-200),
+    transparent
+  );
+}
